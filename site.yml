@@ -1,0 +1,13 @@
+- name: User Creation at India Loaction
+  hosts: webservers
+  gather_facts: false
+  become: true
+  vars:
+    pwd: "test@1234"
+  tasks:
+   - name: "New User Creation"
+     user:
+       name: test
+       state: present
+       password: "{{ pwd | password_hash('sha512') }}"
+       shell: /bin/bash
